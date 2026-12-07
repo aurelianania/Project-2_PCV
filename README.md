@@ -80,7 +80,7 @@ Gambar dengan garis horizontal tiap 40 px (titik yang sama harus berada pada gar
  
 | Sebelum | Sesudah |
 |---|---|
-| ![sebelum](rectify_before.png) | ![sesudah](rectify_after.png) |
+| ![sebelum](docs/rectify_before.png) | ![sesudah](docs/rectify_after.png) |
  
 ## 5. Disparity dan jarak
  
@@ -91,7 +91,7 @@ Disparity dihitung dengan `cv2.StereoSGBM` pada pasangan gambar yang sudah di-re
  
 Jarak diambil dari **median disparity** di dalam mask/area objek (bukan satu piksel) agar tahan noise.
  
-Peta disparity dan mask: ![disparity](hasil_2m_disparity.png) ![mask](hasil_2m_mask.png)
+Peta disparity dan mask: ![disparity](docs/hasil_2m_disparity.png) ![mask](docs/hasil_2m_mask.png)
  
 Jarak objek hasil program ±228 cm, jarak manual (meteran) 225 cm.
  
@@ -115,7 +115,7 @@ Ukuran manual diukur dengan penggaris/meteran pada sisi yang sama dengan yang di
 | Ukuran 2 (tinggi) | 10,8 | 9,74 | −1,06 | 9,8 |
 | Jarak objek–kamera | 225 | 228,5 | +3,5 | 1,6 |
  
-![pengukuran klik](ukur_klik.png)
+![pengukuran klik](docs/ukur_klik.png)
  
 ### 7.2 Objek dan tinggi badan (pelacakan otomatis, `ukur_objek.py`)
  
