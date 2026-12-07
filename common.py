@@ -3,9 +3,9 @@ import cv2
 import numpy as np
 
 # ===================== KONFIGURASI (edit!) =====================
-NX, NY = 8, 5            # jumlah INNER CORNERS (bukan jumlah kotak). Papan 9x6 kotak -> 8x5
+NX, NY = 9, 6            # jumlah INNER CORNERS (bukan jumlah kotak). Papan 9x6 kotak -> 8x5
 SQUARE_CM = 2.5          # ukuran 1 kotak (cm), ukur dengan penggaris
-CAM_LEFT, CAM_RIGHT = 0, 1   # index device; cek mana yang kiri (tutup lensa & lihat)
+CAM_LEFT, CAM_RIGHT = 1, 2   # index device; cek mana yang kiri (tutup lensa & lihat)
 FRAME_W, FRAME_H = 1280, 720 # resolusi PER KAMERA. Jangan diubah setelah kalibrasi!
 CALIB_DIR = "calib_images"
 CALIB_FILE = "calib.npz"
@@ -15,7 +15,8 @@ CALIB_FILE = "calib.npz"
 def open_cameras(idl=CAM_LEFT, idr=CAM_RIGHT, w=FRAME_W, h=FRAME_H):
     caps = []
     for i in (idl, idr):
-        c = cv2.VideoCapture(i)          # di Windows boleh coba: cv2.VideoCapture(i, cv2.CAP_DSHOW)
+        c = cv2.VideoCapture(i, cv2.CAP_DSHOW)
+        c.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
         c.set(cv2.CAP_PROP_FRAME_WIDTH, w)
         c.set(cv2.CAP_PROP_FRAME_HEIGHT, h)
         c.set(cv2.CAP_PROP_AUTOFOCUS, 0)  # autofocus HARUS mati (fokus berubah = kalibrasi rusak)
