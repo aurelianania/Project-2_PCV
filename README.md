@@ -24,7 +24,7 @@ Program mengukur ukuran sebenarnya (cm) dari **subjek** (segmen tubuh: ubun-ubun
  
 **Catatan keterbatasan ruang:** ruangan sempit dan sudut pandang lensa sempit (f ≈ 1172 px), sehingga pada jarak ±2,3 m seluruh tubuh (kaki) tidak masuk frame. Karena itu yang diukur pada subjek adalah **segmen tubuh dari ubun-ubun sampai ujung baju**, dibandingkan dengan pengukuran manual untuk segmen yang sama.
  
-## 2. Struktur repo & cara menjalankan
+## 2. Cara menjalankan
  
 ```
 common.py              konfigurasi, fungsi bersama, rumus Z = f·B/d
