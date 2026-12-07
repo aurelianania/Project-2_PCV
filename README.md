@@ -16,7 +16,7 @@ Program mengukur ukuran sebenarnya (cm) dari **subjek** (segmen tubuh: ubun-ubun
 | Kamera | 2 kamera USB terpisah (stereo rig), format MJPG |
 | Resolusi per kamera | 1280 × 720 (video rekaman side-by-side 2560 × 720) |
 | Baseline fisik (penggaris) | ± 10,3 cm |
-| Papan kalibrasi | papan catur 10 × 7 kotak → 9 × 6 *inner corners*, 1 kotak = [ISI] cm |
+| Papan kalibrasi | papan catur 10 × 7 kotak → 9 × 6 *inner corners*, 1 kotak = 2,5 cm |
 | Pasangan gambar kalibrasi | 34 diambil, 28 dipakai (6 dibuang karena error > 0,6 px) |
 | Objek yang dipegang | [ISI nama objek], ukuran asli 10 × 10,8 cm (sisi yang menghadap kamera) |
 | Jarak subjek–kamera | ± 225 cm (meteran) |
@@ -47,7 +47,7 @@ python capture_calib.py                      # ambil 25-40 pasang chessboard
 python calibrate.py --max-err 0.6            # kalibrasi -> calib.npz
 python record.py --out orang_2m.mp4          # rekam video
 python check_rectification.py --video orang_2m.mp4 --swap
-python ukur_objek.py --video orang_2m.mp4 --swap --frame 510 --body --manual 10.8 10 --manual-body [ISI]
+python ukur_objek.py --video orang_2m.mp4 --swap --frame 510 --body --manual 10.8 10 --manual-body 69
 ```
  
 `--swap` dipakai karena video `orang_2m.mp4` terekam dengan urutan kiri–kanan tertukar relatif terhadap kalibrasi (lihat bagian 4).
@@ -121,20 +121,14 @@ Ukuran manual diukur dengan penggaris/meteran pada sisi yang sama dengan yang di
  
 | Besaran | Manual (cm) | Program: median (cm) | std (cm) | Error (cm) | Error (%) |
 |---|---|---|---|---|---|
-| Objek — sisi panjang | 10,8 | [ISI] | [ISI] | [ISI] | [ISI] |
-| Objek — sisi pendek | 10,0 | [ISI] | [ISI] | [ISI] | [ISI] |
-| Segmen tubuh (ubun-ubun → ujung baju) | [ISI] | [ISI] | [ISI] | [ISI] | [ISI] |
-| Jarak subjek–kamera | [ISI] | [ISI] | [ISI] | [ISI] | [ISI] |
+| Objek — sisi panjang | 10,8 | 15,95 | 1,49 | 5,15 | 47,7 |
+| Objek — sisi pendek | 10,0 | 11,09 | 0,43 | 1,09 | 10,9 |
+| Segmen tubuh (ubun-ubun → ujung baju) | 69 | 70,66 | 0,09 | 1,66 | 2,41 |
+| Jarak subjek–kamera | 225 | 229,39 | 1,94 | 4,39 | 1,95 |
  
-Kinerja: [ISI] fps pada 1280 × 720.
+Kinerja: 2.0 fps pada 1280 × 720.
  
 [ISI: tambahkan cuplikan layar video hasil (video + panel samping) di sini]
- 
-### 7.3 Tren error terhadap jarak (opsional, jika ada rekaman jarak lain)
- 
-| Jarak | Error segmen tubuh (%) | Error objek (%) |
-|---|---|---|
-| [ISI] | | |
  
 ## 8. Analisis error
  
@@ -157,4 +151,3 @@ Kinerja: [ISI] fps pada 1280 × 720.
 - Dimensi kedalaman objek (sisi yang tidak menghadap kamera) tidak terlihat dan tidak diukur.
 - Pelacakan berbasis GrabCut dapat kehilangan objek bila bergerak sangat cepat atau tertutup tangan.
 - Titik awal badan dipilih secara manual (satu kali), kemudian dilacak otomatis.
- 
