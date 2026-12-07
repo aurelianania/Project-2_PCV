@@ -2,8 +2,8 @@
  
 Mata kuliah Pengolahan Citra dan Video · Departemen Teknik Komputer · ITS
  
-**Nama / NRP:** [ISI nama dan NRP]
-**Video rekaman hasil:** [ISI tautan Drive/YouTube — video `hasil_objek.mp4`]
+**Nama / NRP:** Nania Aurelia Dewi Cahyani / 5024241059
+**Video rekaman hasil:** https://drive.google.com/file/d/1vO9030r27toAFRW2AQZsGzpODg2Mx0Pe/view?usp=sharing
  
 Program mengukur ukuran sebenarnya (cm) dari **subjek** (segmen tubuh: ubun-ubun → ujung baju) dan **objek yang dipegang** menggunakan video dari stereo camera yang dikalibrasi sendiri. Hanya OpenCV dan NumPy yang dipakai.
  
@@ -13,7 +13,7 @@ Program mengukur ukuran sebenarnya (cm) dari **subjek** (segmen tubuh: ubun-ubun
  
 | Item | Nilai |
 |---|---|
-| Kamera | 2 kamera USB terpisah (stereo rig), format MJPG |
+| Kamera | 2 kamera USB terpisah (stereo rig) |
 | Resolusi per kamera | 1280 × 720 (video rekaman side-by-side 2560 × 720) |
 | Baseline fisik (penggaris) | ± 10,3 cm |
 | Papan kalibrasi | papan catur 10 × 7 kotak → 9 × 6 *inner corners*, 1 kotak = 2,5 cm |
@@ -121,14 +121,13 @@ Ukuran manual diukur dengan penggaris/meteran pada sisi yang sama dengan yang di
  
 | Besaran | Manual (cm) | Program: median (cm) | std (cm) | Error (cm) | Error (%) |
 |---|---|---|---|---|---|
-| Objek — sisi panjang | 10,8 | 15,95 | 1,49 | 5,15 | 47,7 |
-| Objek — sisi pendek | 10,0 | 11,09 | 0,43 | 1,09 | 10,9 |
-| Segmen tubuh (ubun-ubun → ujung baju) | 69 | 70,66 | 0,09 | 1,66 | 2,41 |
-| Jarak subjek–kamera | 225 | 229,39 | 1,94 | 4,39 | 1,95 |
+| Objek — sisi panjang | 10.8 | 15.95 | 1.49 | 5.15 | 47.7 |
+| Objek — sisi pendek | 10.0 | 11.09 | 0.43 | 1.09 | 10.9 |
+| Segmen tubuh (ubun-ubun → ujung baju) | 69 | 70.66 | 0.09 | 1.66 | 2.41 |
+| Jarak subjek–kamera | 225 | 229.39 | 1.94 | 4.39 | 1.95 |
  
-Kinerja: 2.0 fps pada 1280 × 720.
+Kinerja: 12.1 fps pada 1280 × 720.
  
-[ISI: tambahkan cuplikan layar video hasil (video + panel samping) di sini]
  
 ## 8. Analisis error
  
@@ -143,11 +142,10 @@ Kinerja: 2.0 fps pada 1280 × 720.
 - Objek putih dan baju polos memiliki tekstur rendah sehingga disparity pada area tersebut kurang andal (dimitigasi dengan median pada area dan pelacakan 2 titik).
 - Segmentasi GrabCut dapat ikut memuat bagian tangan sehingga kotak objek sedikit lebih besar dari objek sebenarnya.
 - Selisih baseline kalibrasi dan penggaris (≈ 2 mm) dan galat kalibrasi (RMS 0,27–0,35 px) berkontribusi kecil.
-- [ISI: faktor lain yang kamu amati saat menjalankan program]
  
 ## 9. Keterbatasan
  
-- Tinggi badan penuh tidak dapat diukur karena kaki tidak masuk frame; yang diukur adalah segmen ubun-ubun → ujung baju.
+- Tinggi badan penuh tidak dapat diukur karena kaki tidak masuk frame, yang diukur adalah segmen ubun-ubun → ujung baju.
 - Dimensi kedalaman objek (sisi yang tidak menghadap kamera) tidak terlihat dan tidak diukur.
 - Pelacakan berbasis GrabCut dapat kehilangan objek bila bergerak sangat cepat atau tertutup tangan.
 - Titik awal badan dipilih secara manual (satu kali), kemudian dilacak otomatis.
