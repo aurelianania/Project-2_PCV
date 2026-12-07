@@ -1,8 +1,8 @@
 # Proyek 2 — Pengukuran Subjek & Objek dengan Stereo Camera
 
-> TEMPLATE: ganti semua `[ISI ...]` dengan data asli Anda sebelum dikumpulkan.
 
-**Nama / NRP:** [ISI]  
+
+**Nama / NRP:** Nania Aurelia Dewi Cahyani / 5024241059  
 **Video rekaman:** [ISI link Drive/YouTube atau embed]
 
 ## 1. Setup
@@ -10,11 +10,11 @@
 |---|---|
 | Kamera | [ISI model, 2 kamera terpisah] |
 | Resolusi per kamera | [ISI mis. 1280x720] |
-| Baseline fisik (penggaris) | [ISI] cm |
-| Papan catur | [ISI] kotak, inner corners 8x5, 1 kotak = [ISI] cm |
+| Baseline fisik (penggaris) | 10.3 cm |
+| Papan catur | [ISI] kotak, inner corners 9x6, 1 kotak = 2.5 cm |
 | Jumlah pasangan kalibrasi | [ISI] |
-| Objek yang dipegang | [ISI nama], ukuran asli [P x L x T] cm |
-| Jarak rekam | [ISI] cm |
+| Objek yang dipegang | Kotak Putih, ukuran asli 10 x 5 x 10.8 cm |
+| Jarak rekam | 255 cm |
 
 ## 2. Cara menjalankan
 ```bash
